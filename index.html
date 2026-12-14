@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Material Deformation Predictor</title>
+    <meta name="description" content="Physics-based ML predictor for long-term structural deformation of 46+ metals and alloys over 1–10 years.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg:       #0d1117;
+            --surface:  #161b22;
+            --border:   #30363d;
+            --accent:   #58a6ff;
+            --accent2:  #3fb950;
+            --warn:     #d29922;
+            --danger:   #f85149;
+            --text:     #e6edf3;
+            --muted:    #8b949e;
+            --radius:   12px;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+        }
+
+        /* ── Header ── */
+        .app-header {
+            background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 1.25rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .app-header h1 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .app-header .subtitle {
+            font-size: 0.78rem;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+        .status-dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: var(--danger);
+            animation: pulse 2s infinite;
+            flex-shrink: 0;
+        }
+        .status-dot.online { background: var(--accent2); }
+        @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+        /* ── Layout ── */
+        .app-body { padding: 2rem; max-width: 1440px; margin: 0 auto; }
+
+        /* ── Cards ── */
+        .card-panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+        }
+        .card-panel h2 { font-size: 1rem; font-weight: 600; margin-bottom: 1.2rem; color: var(--text); }
+
+        /* ── Form controls ── */
+        .form-label {
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--muted);
+            margin-bottom: 4px;
+            display: block;
+        }
+        .form-control, .form-select {
+            background: #0d1117;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 0.85rem;
+            padding: .45rem .75rem;
+            width: 100%;
+            transition: border-color .2s;
+        }
+        .form-control:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(88,166,255,.15);
+        }
+        .form-select option { background: #161b22; }
+
+        /* Category optgroup label styling via JS trick */
+        .form-select optgroup { color: var(--muted); font-size: 0.8rem; }
+
+        .form-row { display: grid; gap: 1rem; margin-bottom: 1rem; }
+        .form-row.cols-2 { grid-template-columns: 1fr 1fr; }
+        .form-row.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+        .form-row.cols-1 { grid-template-columns: 1fr; }
+
+        /* ── Preset info bar ── */
+        #presetInfo {
+            background: rgba(88,166,255,.08);
+            border: 1px solid rgba(88,166,255,.25);
+            border-radius: 8px;
+            padding: .6rem 1rem;
+            font-size: 0.78rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        /* ── Submit button ── */
+        .btn-predict {
+            width: 100%;
+            background: linear-gradient(135deg, var(--accent), #1f6feb);
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: .7rem;
+            cursor: pointer;
+            transition: transform .15s, box-shadow .15s;
+        }
+        .btn-predict:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(88,166,255,.35); }
+        .btn-predict:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+        /* ── Results panel ── */
+        .risk-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .risk-low      { background: rgba(63,185,80,.18);  color: var(--accent2); border: 1px solid rgba(63,185,80,.4); }
+        .risk-moderate { background: rgba(210,153,34,.18); color: var(--warn);    border: 1px solid rgba(210,153,34,.4); }
+        .risk-high     { background: rgba(248,81,73,.18);  color: #ffa198;        border: 1px solid rgba(248,81,73,.35); }
+        .risk-critical { background: rgba(248,81,73,.35);  color: var(--danger);  border: 1px solid var(--danger); }
+
+        /* ── Chart ── */
+        .chart-wrap { position: relative; height: 280px; width: 100%; margin-bottom: 1.5rem; }
+
+        /* ── Results table ── */
+        .results-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+        .results-table th {
+            background: #0d1117;
+            color: var(--muted);
+            font-weight: 500;
+            padding: .5rem .75rem;
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+        }
+        .results-table td {
+            padding: .6rem .75rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(48,54,61,.5);
+        }
+        .results-table .val-low    { color: var(--accent2); font-weight: 600; }
+        .results-table .val-mod    { color: var(--warn);    font-weight: 600; }
+        .results-table .val-high   { color: #ffa198;        font-weight: 600; }
+        .results-table .val-crit   { color: var(--danger);  font-weight: 700; }
+
+        /* ── Confidence interval indicators ── */
+        .ci-row td { font-size: 0.7rem; color: var(--muted); padding-top: 0; }
+
+        /* ── Dominant factor ── */
+        #dominantFactor {
+            font-size: 0.78rem;
+            color: var(--muted);
+            margin-top: .5rem;
+        }
+        #dominantFactor span { color: var(--accent); font-weight: 600; }
+
+        /* ── Spinner ── */
+        .spinner-overlay {
+            position: fixed; inset: 0;
+            background: rgba(13,17,23,.75);
+            display: flex; align-items: center; justify-content: center;
+            z-index: 9999;
+            display: none;
+        }
+        .spinner {
+            width: 44px; height: 44px;
+            border: 4px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin .8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ── Error banner ── */
+        #errorMsg {
+            background: rgba(248,81,73,.12);
+            border: 1px solid rgba(248,81,73,.35);
+            border-radius: 8px;
+            color: var(--danger);
+            padding: .7rem 1rem;
+            font-size: 0.82rem;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        /* ── Material Info Panel ── */
+        .mat-info-panel { background:rgba(88,166,255,.05); border:1px solid rgba(88,166,255,.2); border-radius:10px; margin-top:.75rem; overflow:hidden; }
+        .mat-info-header { display:flex; align-items:center; justify-content:space-between; padding:.6rem 1rem; cursor:pointer; user-select:none; font-size:.8rem; font-weight:600; color:var(--accent); }
+        .mat-info-header .chevron { transition:transform .2s; font-size:.7rem; }
+        .mat-info-header.open .chevron { transform:rotate(180deg); }
+        .mat-info-body { padding:.75rem 1rem 1rem; }
+        .mat-info-body.collapsed { display:none; }
+        /* Crystal badges */
+        .crystal-badge { display:inline-block; padding:2px 10px; border-radius:12px; font-size:.72rem; font-weight:700; letter-spacing:.03em; }
+        .crystal-BCC    { background:rgba(59,130,246,.2);  color:#60a5fa; border:1px solid rgba(59,130,246,.4); }
+        .crystal-FCC    { background:rgba(34,197,94,.2);   color:#4ade80; border:1px solid rgba(34,197,94,.4); }
+        .crystal-HCP    { background:rgba(245,158,11,.2);  color:#fbbf24; border:1px solid rgba(245,158,11,.4); }
+        .crystal-mixed  { background:rgba(168,85,247,.2);  color:#c084fc; border:1px solid rgba(168,85,247,.4); }
+        .crystal-BCCFCC { background:rgba(129,140,248,.2); color:#a5b4fc; border:1px solid rgba(129,140,248,.4); }
+        .crystal-amorphous { background:rgba(156,163,175,.15); color:#9ca3af; border:1px solid rgba(156,163,175,.3); }
+        /* Props grid */
+        .props-grid { display:grid; grid-template-columns:1fr 1fr; gap:.35rem .75rem; margin:.6rem 0; font-size:.75rem; }
+        .prop-item { display:flex; flex-direction:column; }
+        .prop-label { color:var(--muted); font-size:.67rem; margin-bottom:1px; }
+        .prop-value { color:var(--text); font-weight:600; }
+        /* Standard + failure chips */
+        .std-badge { display:inline-block; padding:2px 8px; background:rgba(139,148,158,.12); border:1px solid var(--border); border-radius:6px; font-size:.7rem; color:var(--muted); margin:2px; cursor:default; }
+        .failure-chip { display:inline-block; padding:2px 10px; background:rgba(248,81,73,.1); border:1px solid rgba(248,81,73,.28); border-radius:10px; font-size:.7rem; color:#fca5a5; margin:2px; }
+        /* Composition bar */
+        .comp-bar-wrap { height:20px; display:flex; border-radius:6px; overflow:hidden; margin:.5rem 0 .25rem; }
+        .comp-segment { height:100%; display:flex; align-items:center; justify-content:center; font-size:.6rem; font-weight:700; color:rgba(255,255,255,.85); overflow:hidden; white-space:nowrap; min-width:18px; }
+        .comp-legend { display:flex; flex-wrap:wrap; gap:.3rem .75rem; font-size:.68rem; color:var(--muted); margin-top:.25rem; }
+        .comp-legend-dot { width:8px; height:8px; border-radius:50%; display:inline-block; margin-right:3px; vertical-align:middle; }
+        /* Degradation mode pill */
+        .degrad-pill { display:inline-flex; align-items:center; gap:5px; padding:3px 13px; border-radius:20px; font-size:.78rem; font-weight:600; margin-top:.5rem; }
+        .degrad-creep     { background:rgba(251,191,36,.15);  color:#fbbf24; border:1px solid rgba(251,191,36,.35); }
+        .degrad-fatigue   { background:rgba(248,81,73,.15);   color:#f87171; border:1px solid rgba(248,81,73,.35); }
+        .degrad-corrosion { background:rgba(45,212,191,.15);  color:#2dd4bf; border:1px solid rgba(45,212,191,.35); }
+        .degrad-thermal   { background:rgba(250,204,21,.15);  color:#facc15; border:1px solid rgba(250,204,21,.35); }
+        /* Vertical year table */
+        .results-table-v { width:100%; border-collapse:collapse; font-size:.79rem; }
+        .results-table-v th { background:#0d1117; color:var(--muted); font-weight:500; padding:.45rem .7rem; border-bottom:1px solid var(--border); text-align:center; }
+        .results-table-v td { padding:.48rem .7rem; text-align:center; border-bottom:1px solid rgba(48,54,61,.5); }
+        .results-table-v .yr-col { color:var(--muted); font-size:.72rem; font-weight:600; text-align:left; }
+        /* Export button */
+        .btn-export { background:rgba(63,185,80,.12); border:1px solid rgba(63,185,80,.35); border-radius:8px; color:var(--accent2); font-size:.76rem; font-weight:600; padding:.38rem .9rem; cursor:pointer; transition:background .15s; white-space:nowrap; }
+        .btn-export:hover { background:rgba(63,185,80,.25); }
+        /* Print header (hidden on screen) */
+        .print-header { display:none; }
+        /* ── Responsive ── */
+        @media (max-width: 900px) {
+            .app-layout { grid-template-columns: 1fr !important; }
+            .form-row.cols-3 { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 540px) {
+            .form-row.cols-2, .form-row.cols-3 { grid-template-columns: 1fr; }
+        }
+        /* ── Print / PDF layout ── */
+        @media print {
+            body { background:#fff !important; color:#111 !important; font-size:11pt; }
+            .app-header, .btn-predict, .btn-export, #spinner, #errorMsg { display:none !important; }
+            .app-body { padding:0 !important; max-width:100% !important; }
+            .row { display:block !important; }
+            .col-lg-5, .col-lg-7 { width:100% !important; max-width:100% !important; flex:none !important; }
+            .card-panel { border:1px solid #ccc !important; background:#fff !important; margin-bottom:1rem !important; break-inside:avoid; }
+            .print-header { display:block !important; text-align:center; padding-bottom:1rem; margin-bottom:1rem; border-bottom:2px solid #333; }
+            .print-header h2 { font-size:16pt; color:#111; margin:0 0 4px; }
+            .print-header p  { font-size:9pt; color:#555; margin:2px 0; }
+            .mat-info-body.collapsed { display:block !important; }
+            .results-table-v th { background:#f0f0f0 !important; color:#333 !important; }
+            .results-table-v td { color:#111 !important; border-bottom:1px solid #ddd !important; }
+            .val-low { color:#166534 !important; } .val-mod { color:#78350f !important; }
+            .val-high { color:#991b1b !important; } .val-crit { color:#7f1d1d !important; }
+            canvas { max-height:200px !important; }
+            h2 { color:#111 !important; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Spinner -->
+<div class="spinner-overlay" id="spinner">
+    <div class="spinner"></div>
+</div>
+
+<!-- Header -->
+<header class="app-header">
+    <div id="statusDot" class="status-dot"></div>
+    <div>
+        <h1>Material Deformation Predictor</h1>
+        <div class="subtitle">Physics-based ML · 46 metals &amp; alloys · 10-year forecast</div>
+    </div>
+</header>
+
+<!-- Body -->
+<main class="app-body">
+    <div class="row g-4" style="align-items:flex-start;">
+
+        <!-- ── INPUT PANEL ─────────────────────────────── -->
+        <div class="col-lg-5">
+            <div class="card-panel">
+                <h2>⚙ Input Parameters</h2>
+
+                <!-- Preset info -->
+                <div id="presetInfo"></div>
+
+                <!-- Material Info collapsible panel -->
+                <div class="mat-info-panel" id="matInfoPanel" style="display:none;">
+                    <div class="mat-info-header" id="matInfoHeader" onclick="toggleMatInfo()">
+                        <span>🔬 Material Info &amp; Composition</span>
+                        <span class="chevron">▼</span>
+                    </div>
+                    <div class="mat-info-body collapsed" id="matInfoBody">
+                        <!-- Composition bar -->
+                        <div style="font-size:.7rem;color:var(--muted);margin-bottom:.25rem;">Composition (wt%)</div>
+                        <div class="comp-bar-wrap" id="compBar"></div>
+                        <div class="comp-legend" id="compLegend"></div>
+                        <!-- Crystal + props row -->
+                        <div style="display:flex;align-items:center;gap:.75rem;margin:.6rem 0 .2rem;">
+                            <span style="font-size:.7rem;color:var(--muted);">Crystal:</span>
+                            <span id="crystalBadge" class="crystal-badge"></span>
+                        </div>
+                        <div class="props-grid" id="propsGrid"></div>
+                        <!-- Standards -->
+                        <div style="font-size:.7rem;color:var(--muted);margin:.5rem 0 .2rem;">Standards</div>
+                        <div id="standardsBadges"></div>
+                        <!-- Failure modes -->
+                        <div style="font-size:.7rem;color:var(--muted);margin:.5rem 0 .2rem;">Key Failure Modes</div>
+                        <div id="failureChips"></div>
+                    </div>
+                </div>
+
+                <form id="predictForm" novalidate>
+
+                    <!-- Material Type grouped by category -->
+                    <div class="form-row cols-1">
+                        <div>
+                            <label class="form-label" for="Material_Type">Material Type</label>
+                            <select class="form-select" id="Material_Type" required>
+                                <option value="" disabled selected>— Loading materials… —</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Physical properties (auto-filled from preset, editable) -->
+                    <div class="form-row cols-2">
+                        <div>
+                            <label class="form-label" for="Tensile_Strength_MPa">Tensile Strength (MPa)</label>
+                            <input type="number" class="form-control" id="Tensile_Strength_MPa" step="any" required>
+                        </div>
+                        <div>
+                            <label class="form-label" for="Elastic_Modulus_GPa">Elastic Modulus (GPa)</label>
+                            <input type="number" class="form-control" id="Elastic_Modulus_GPa" step="any" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row cols-2">
+                        <div>
+                            <label class="form-label" for="Thermal_Expansion_Coefficient">Thermal Expansion (µm/m·°C)</label>
+                            <input type="number" class="form-control" id="Thermal_Expansion_Coefficient" step="any" required>
+                        </div>
+                        <div>
+                            <label class="form-label" for="Density_g_cm3">Density (g/cm³)</label>
+                            <input type="number" class="form-control" id="Density_g_cm3" step="any" required>
+                        </div>
+                    </div>
+
+                    <!-- Loading & environment -->
+                    <div class="form-row cols-2">
+                        <div>
+                            <label class="form-label" for="Load_Applied_kN">Load Applied (kN)</label>
+                            <input type="number" class="form-control" id="Load_Applied_kN" step="any" required>
+                        </div>
+                        <div>
+                            <label class="form-label" for="Environmental_Exposure">Environmental Exposure</label>
+                            <select class="form-select" id="Environmental_Exposure" required>
+                                <option value="indoor">Indoor</option>
+                                <option value="outdoor">Outdoor</option>
+                                <option value="underground">Underground</option>
+                                <option value="marine">Marine</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Temperature range -->
+                    <div class="form-row cols-2">
+                        <div>
+                            <label class="form-label" for="Temperature_Min_C">Temp Min (°C)</label>
+                            <input type="number" class="form-control" id="Temperature_Min_C" step="any" required>
+                        </div>
+                        <div>
+                            <label class="form-label" for="Temperature_Max_C">Temp Max (°C)</label>
+                            <input type="number" class="form-control" id="Temperature_Max_C" step="any" required>
+                        </div>
+                    </div>
+
+                    <!-- Humidity -->
+                    <div class="form-row cols-1" style="margin-bottom:1.4rem;">
+                        <div>
+                            <label class="form-label" for="Humidity_Level_Percent">Humidity Level (%)</label>
+                            <input type="number" class="form-control" id="Humidity_Level_Percent" step="any" min="0" max="100" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-predict" id="predictBtn">Predict Deformation</button>
+                </form>
+
+                <div id="errorMsg"></div>
+            </div>
+        </div>
+
+        <!-- ── RESULTS PANEL ────────────────────────────── -->
+        <div class="col-lg-7">
+            <div class="card-panel">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.2rem; flex-wrap:wrap; gap:.5rem;">
+                    <h2 style="margin-bottom:0;">📊 Prediction Results</h2>
+                    <div id="riskBadge" class="risk-badge" style="display:none;"></div>
+                </div>
+
+                <!-- Chart -->
+                <div class="chart-wrap">
+                    <canvas id="resultsChart"></canvas>
+                </div>
+
+                <!-- Dominant factor -->
+                <div id="dominantFactor" style="display:none;">
+                    🔍 Dominant factor: <span id="dominantFactorName">—</span>
+                </div>
+
+                <!-- Results table -->
+                <div style="overflow-x:auto; margin-top:1rem;">
+                    <table class="results-table">
+                        <thead>
+                            <tr id="tableHeaderRow">
+                                <th>Yr</th>
+                                <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th>
+                                <th>6</th><th>7</th><th>8</th><th>9</th><th>10</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsTableBody">
+                            <tr><td colspan="11" style="text-align:center;color:var(--muted);padding:2rem;">Submit the form to view results</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Placeholder state -->
+                <div id="placeholderChart" style="display:flex;align-items:center;justify-content:center;height:280px;color:var(--muted);font-size:0.85rem;flex-direction:column;gap:.5rem;">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    <span>Deformation curve will appear here</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+    /* ── Constants ─────────────────────────────────────────────── */
+    const API = 'http://localhost:5000';
+    let chartInstance = null;
+    let currentMaterial = null;
+
+    /* ── Status check ───────────────────────────────────────────── */
+    async function checkStatus() {
+        try {
+            const r = await fetch(`${API}/health`);
+            const d = await r.json();
+            document.getElementById('statusDot').classList.toggle('online', d.status === 'healthy' && d.model_loaded);
+        } catch { /* offline */ }
+    }
+    checkStatus();
+    setInterval(checkStatus, 10000);
+
+    /* ── Populate material dropdown (categorised) ───────────────── */
+    async function loadMaterials() {
+        const sel = document.getElementById('Material_Type');
+        try {
+            const r = await fetch(`${API}/materials/full`);
+            const cats = await r.json();
+
+            sel.innerHTML = '';
+
+            const catLabels = {
+                pure_metals:         'Pure Metals',
+                steel_alloys:        'Steel Families',
+                aluminum_alloys:     'Aluminum Alloys',
+                titanium_alloys:     'Titanium Alloys',
+                copper_alloys:       'Copper Alloys',
+                nickel_alloys:       'Nickel Alloys',
+                magnesium_alloys:    'Magnesium Alloys',
+                high_entropy_alloys: 'High-Entropy Alloys',
+                composites:          'Composites & Special',
+            };
+
+            // Use preferred order
+            const order = Object.keys(catLabels);
+            const sorted = [...order.filter(c => cats[c]), ...Object.keys(cats).filter(c => !order.includes(c))];
+
+            sorted.forEach(cat => {
+                const mats = cats[cat];
+                if (!mats || !mats.length) return;
+                const grp = document.createElement('optgroup');
+                grp.label = catLabels[cat] || cat;
+                mats.forEach(m => {
+                    const opt = document.createElement('option');
+                    opt.value = m;
+                    opt.textContent = m.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+                    grp.appendChild(opt);
+                });
+                sel.appendChild(grp);
+            });
+
+            // Select first material and load preset
+            if (sel.options.length > 0) {
+                sel.selectedIndex = 0;
+                await loadPreset(sel.value);
+            }
+
+        } catch (e) {
+            sel.innerHTML = '<option value="" disabled>⚠ API unreachable</option>';
+            showError('Cannot reach API at ' + API + '. Is Flask running?');
+        }
+    }
+
+    /* ── Load preset values when material changes ───────────────── */
+    async function loadPreset(matName) {
+        if (!matName) return;
+        try {
+            const r = await fetch(`${API}/material_preset/${matName}`);
+            if (!r.ok) return;
+            const preset = await r.json();
+            currentMaterial = preset;
+
+            // Fill fields
+            setField('Tensile_Strength_MPa',         preset.Tensile_Strength_MPa);
+            setField('Elastic_Modulus_GPa',           preset.Elastic_Modulus_GPa);
+            setField('Thermal_Expansion_Coefficient', preset.Thermal_Expansion_Coefficient);
+            setField('Density_g_cm3',                 preset.Density_g_cm3);
+            setField('Load_Applied_kN',               preset.Load_Applied_kN);
+            setField('Temperature_Min_C',             preset.Temperature_Min_C);
+            setField('Temperature_Max_C',             preset.Temperature_Max_C);
+            setField('Humidity_Level_Percent',        preset.Humidity_Level_Percent);
+            document.getElementById('Environmental_Exposure').value = preset.Environmental_Exposure;
+
+            // Show info bar
+            const info = document.getElementById('presetInfo');
+            info.style.display = 'block';
+            info.textContent = `✓ Auto-filled preset for ${matName.replace(/_/g,' ').toUpperCase()} — melt point ${preset.melting_point_C} °C · ${preset.category.replace(/_/g,' ')}`;
+
+        } catch { /* silently skip */ }
+    }
+
+    function setField(id, val) {
+        const el = document.getElementById(id);
+        if (el && val !== undefined) el.value = val;
+    }
+
+    document.getElementById('Material_Type').addEventListener('change', e => loadPreset(e.target.value));
+
+    /* ── Form submit ────────────────────────────────────────────── */
+    document.getElementById('predictForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        showError('');
+        document.getElementById('spinner').style.display = 'flex';
+        document.getElementById('predictBtn').disabled = true;
+
+        const payload = {
+            Material_Type:                  document.getElementById('Material_Type').value,
+            Environmental_Exposure:         document.getElementById('Environmental_Exposure').value,
+            Tensile_Strength_MPa:           parseFloat(document.getElementById('Tensile_Strength_MPa').value),
+            Elastic_Modulus_GPa:            parseFloat(document.getElementById('Elastic_Modulus_GPa').value),
+            Thermal_Expansion_Coefficient:  parseFloat(document.getElementById('Thermal_Expansion_Coefficient').value),
+            Density_g_cm3:                  parseFloat(document.getElementById('Density_g_cm3').value),
+            Load_Applied_kN:                parseFloat(document.getElementById('Load_Applied_kN').value),
+            Temperature_Min_C:              parseFloat(document.getElementById('Temperature_Min_C').value),
+            Temperature_Max_C:              parseFloat(document.getElementById('Temperature_Max_C').value),
+            Humidity_Level_Percent:         parseFloat(document.getElementById('Humidity_Level_Percent').value),
+        };
+
+        if (payload.Temperature_Max_C <= payload.Temperature_Min_C) {
+            showError('Temperature Max must be strictly greater than Temperature Min.');
+            document.getElementById('spinner').style.display = 'none';
+            document.getElementById('predictBtn').disabled = false;
+            return;
+        }
+
+        try {
+            const resp = await fetch(`${API}/predict`, {
+                method:  'POST',
+                headers: {'Content-Type': 'application/json'},
+                body:    JSON.stringify(payload)
+            });
+            if (!resp.ok) throw new Error(await resp.text());
+            const data = await resp.json();
+            updateUI(data, payload.Material_Type);
+        } catch (err) {
+            showError('Prediction error: ' + err.message);
+        } finally {
+            document.getElementById('spinner').style.display = 'none';
+            document.getElementById('predictBtn').disabled = false;
+        }
+    });
+
+    /* ── Update results UI ──────────────────────────────────────── */
+    function updateUI(data, matName) {
+        const years  = Array.from({length:10}, (_, i) => `Year ${i+1}`);
+        const values = Array.from({length:10}, (_, i) => data[`year_${i+1}`]);
+        const ciLow  = Array.from({length:10}, (_, i) => data[`year_${i+1}_ci_low`]  ?? null);
+        const ciHigh = Array.from({length:10}, (_, i) => data[`year_${i+1}_ci_high`] ?? null);
+
+        /* Hide placeholder */
+        document.getElementById('placeholderChart').style.display = 'none';
+
+        /* Risk badge */
+        const risk  = data.risk_level || 'Unknown';
+        const badge = document.getElementById('riskBadge');
+        badge.style.display = '';
+        badge.className = `risk-badge risk-${risk.toLowerCase()}`;
+        badge.textContent = `${risk} Risk`;
+
+        /* Dominant factor */
+        const dfDiv = document.getElementById('dominantFactor');
+        if (data.dominant_factor) {
+            dfDiv.style.display = '';
+            document.getElementById('dominantFactorName').textContent =
+                data.dominant_factor.replace(/_/g, ' ');
+        }
+
+        /* Table */
+        function colorClass(v) {
+            if (v < 0.1)  return 'val-low';
+            if (v < 0.5)  return 'val-mod';
+            if (v < 1.5)  return 'val-high';
+            return 'val-crit';
+        }
+
+        let mainRow = '<tr>';
+        let ciRowL  = '<tr>';
+        let ciRowH  = '<tr>';
+        mainRow += '<td style="color:var(--muted);font-size:.7rem;">def%</td>';
+        ciRowL  += '<td style="color:var(--muted);font-size:.7rem;">↓CI</td>';
+        ciRowH  += '<td style="color:var(--muted);font-size:.7rem;">↑CI</td>';
+
+        values.forEach((v, i) => {
+            const cls = colorClass(v);
+            mainRow += `<td class="${cls}">${v.toFixed(3)}</td>`;
+            ciRowL  += `<td>${ciLow[i]  !== null ? ciLow[i].toFixed(3)  : '—'}</td>`;
+            ciRowH  += `<td>${ciHigh[i] !== null ? ciHigh[i].toFixed(3) : '—'}</td>`;
+        });
+
+        mainRow += '</tr>';
+        ciRowL  += '</tr>';
+        ciRowH  += '</tr>';
+
+        document.getElementById('resultsTableBody').innerHTML =
+            mainRow +
+            `<tr class="ci-row">${ciRowL.slice('<tr>'.length, -'</tr>'.length) + '</tr>'}` +
+            `<tr class="ci-row">${ciRowH.slice('<tr>'.length, -'</tr>'.length) + '</tr>'}`;
+
+        /* Chart */
+        if (chartInstance) chartInstance.destroy();
+        const ctx = document.getElementById('resultsChart').getContext('2d');
+
+        chartInstance = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: years,
+                datasets: [
+                    {
+                        label: 'Deformation (%)',
+                        data:  values,
+                        borderColor:     '#58a6ff',
+                        backgroundColor: 'rgba(88,166,255,0.15)',
+                        borderWidth: 2.5,
+                        pointBackgroundColor: '#58a6ff',
+                        pointRadius: 5,
+                        fill: true,
+                        tension: 0.35,
+                    },
+                    {
+                        label: 'CI Upper',
+                        data:  ciHigh,
+                        borderColor:     'rgba(88,166,255,0.3)',
+                        borderDash:      [4,4],
+                        borderWidth: 1,
+                        pointRadius: 0,
+                        fill: false,
+                        tension: 0.35,
+                    },
+                    {
+                        label: 'CI Lower',
+                        data:  ciLow,
+                        borderColor:     'rgba(88,166,255,0.3)',
+                        borderDash:      [4,4],
+                        borderWidth: 1,
+                        pointRadius: 0,
+                        fill: '-1',
+                        backgroundColor: 'rgba(88,166,255,0.06)',
+                        tension: 0.35,
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                scales: {
+                    x: {
+                        grid:  { color: 'rgba(48,54,61,0.8)' },
+                        ticks: { color: '#8b949e', font: { size: 11 } }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        grid:  { color: 'rgba(48,54,61,0.8)' },
+                        ticks: { color: '#8b949e', font: { size: 11 } },
+                        title: { display: true, text: 'Deformation (%)', color: '#8b949e', font: { size: 11 } }
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: '#161b22',
+                        borderColor: '#30363d',
+                        borderWidth: 1,
+                        titleColor: '#e6edf3',
+                        bodyColor:  '#8b949e',
+                    }
+                }
+            }
+        });
+    }
+
+    /* ── Error helper ───────────────────────────────────────────── */
+    function showError(msg) {
+        const el = document.getElementById('errorMsg');
+        el.style.display = msg ? 'block' : 'none';
+        el.textContent   = msg;
+    }
+
+    /* ── Init ───────────────────────────────────────────────────── */
+    loadMaterials();
+</script>
+</body>
+</html>

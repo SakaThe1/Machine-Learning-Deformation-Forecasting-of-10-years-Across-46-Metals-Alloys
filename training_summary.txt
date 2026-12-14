@@ -1,0 +1,7 @@
+==================================================
+TRAINING COMPLETE — ACCURACY REPORT
+==================================================
+Best model: StackingEnsemble
+Test R² (avg, all years):  0.7856
+Test RMSE (avg):            0.3755 %
+Test MAE  (avg):            0.2157 %

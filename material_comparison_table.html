@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Material Deformation Comparison</title>
+  <style>
+    body  { margin:0; padding:2rem; background:#0d1117; color:#e6edf3;
+             font-family:'Segoe UI',system-ui,sans-serif; }
+    h1    { font-size:1.4rem; font-weight:700; margin-bottom:.25rem;
+             background:linear-gradient(90deg,#58a6ff,#3fb950);
+             -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .sub  { color:#8b949e; font-size:.82rem; margin-bottom:1.5rem; }
+    table { width:100%; border-collapse:collapse; font-size:.83rem; }
+    th    { background:#161b22; color:#8b949e; font-weight:500; padding:.6rem .9rem;
+             border-bottom:2px solid #30363d; text-align:left; }
+    td    { padding:.55rem .9rem; border-bottom:1px solid rgba(48,54,61,.6);
+             vertical-align:middle; }
+    tr:hover td { background:rgba(88,166,255,.04); }
+    .legend { display:flex; gap:1.5rem; flex-wrap:wrap; margin-top:1rem;
+               font-size:.75rem; color:#8b949e; }
+    .leg-dot { width:10px;height:10px;border-radius:50%;display:inline-block;
+                margin-right:4px;vertical-align:middle; }
+  </style>
+</head>
+<body>
+  <h1>Material Deformation Score Comparison</h1>
+  <div class="sub">Standard conditions: 100.0 kN load &middot;
+    -10.0 to 60.0&nbsp;&deg;C &middot;
+    60.0% RH &middot; Outdoor &middot;
+    Generated 2026-08-23 13:09</div>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th><th>Material</th><th>Category</th>
+        <th>Composition (top 3)</th><th>Crystal</th>
+        <th>Year 1 %</th><th>Year 5 %</th><th>Year 10 %</th>
+        <th>Deformation Score</th>
+      </tr>
+    </thead>
+    <tbody>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">1</td>
+          <td style="font-weight:600;">Tungsten</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Pure Metals</td>
+          <td style="font-size:.75rem;color:#d1d5db;">W 100%</td>
+          <td><span style="background:#1e40af;color:#3b82f6;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">BCC</span></td>
+          <td style="color:#d1d5db;">0.1966</td>
+          <td style="color:#d1d5db;">0.2203</td>
+          <td style="color:#d1d5db;">0.2203</td>
+          <td><span style="background:#713f12;color:#fbbf24;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">0.2191</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">2</td>
+          <td style="font-weight:600;">Molybdenum</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Pure Metals</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Mo 100%</td>
+          <td><span style="background:#1e40af;color:#3b82f6;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">BCC</span></td>
+          <td style="color:#d1d5db;">0.2412</td>
+          <td style="color:#d1d5db;">0.2661</td>
+          <td style="color:#d1d5db;">0.2681</td>
+          <td><span style="background:#713f12;color:#fbbf24;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">0.2625</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">3</td>
+          <td style="font-weight:600;">Monbtaw</td>
+          <td style="color:#9ca3af;font-size:.8rem;">High Entropy Alloys</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Mo 25%, Nb 25%, Ta 25%</td>
+          <td><span style="background:#1e40af;color:#3b82f6;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">BCC</span></td>
+          <td style="color:#d1d5db;">0.2979</td>
+          <td style="color:#d1d5db;">0.3365</td>
+          <td style="color:#d1d5db;">0.3365</td>
+          <td><span style="background:#713f12;color:#fbbf24;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">0.3346</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">4</td>
+          <td style="font-weight:600;">Chromium</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Pure Metals</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Cr 100%</td>
+          <td><span style="background:#1e40af;color:#3b82f6;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">BCC</span></td>
+          <td style="color:#d1d5db;">0.3598</td>
+          <td style="color:#d1d5db;">0.3598</td>
+          <td style="color:#d1d5db;">0.3929</td>
+          <td><span style="background:#713f12;color:#fbbf24;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">0.3707</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">5</td>
+          <td style="font-weight:600;">Carbon Steel</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Steel Alloys</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Fe 99%, C 0%</td>
+          <td><span style="background:#1e40af;color:#3b82f6;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">BCC</span></td>
+          <td style="color:#d1d5db;">0.4777</td>
+          <td style="color:#d1d5db;">0.5072</td>
+          <td style="color:#d1d5db;">0.5225</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">0.5069</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">6</td>
+          <td style="font-weight:600;">Dual Phase Steel</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Steel Alloys</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Fe 97%, Mn 2%, C 0%</td>
+          <td><span style="background:#3730a3;color:#818cf8;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">BCC+FCC</span></td>
+          <td style="color:#d1d5db;">0.5090</td>
+          <td style="color:#d1d5db;">0.5208</td>
+          <td style="color:#d1d5db;">0.5208</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">0.5194</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">7</td>
+          <td style="font-weight:600;">High Carbon Steel</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Steel Alloys</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Fe 98%, C 1%</td>
+          <td><span style="background:#1e40af;color:#3b82f6;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">BCC</span></td>
+          <td style="color:#d1d5db;">0.5053</td>
+          <td style="color:#d1d5db;">0.5284</td>
+          <td style="color:#d1d5db;">0.5284</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">0.5256</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">8</td>
+          <td style="font-weight:600;">Tool Steel H13</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Steel Alloys</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Fe 90%, Cr 5%, Mo 2%</td>
+          <td><span style="background:#1e40af;color:#3b82f6;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">BCC</span></td>
+          <td style="color:#d1d5db;">0.5035</td>
+          <td style="color:#d1d5db;">0.5316</td>
+          <td style="color:#d1d5db;">0.5316</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">0.5285</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">9</td>
+          <td style="font-weight:600;">Inconel 625</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Nickel Alloys</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Ni 61%, Cr 22%, Mo 9%</td>
+          <td><span style="background:#166534;color:#22c55e;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">FCC</span></td>
+          <td style="color:#d1d5db;">0.5129</td>
+          <td style="color:#d1d5db;">0.5425</td>
+          <td style="color:#d1d5db;">0.5425</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">0.5411</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">10</td>
+          <td style="font-weight:600;">Hastelloy C276</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Nickel Alloys</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Ni 57%, Mo 16%, Cr 16%</td>
+          <td><span style="background:#166534;color:#22c55e;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">FCC</span></td>
+          <td style="color:#d1d5db;">0.5086</td>
+          <td style="color:#d1d5db;">0.5408</td>
+          <td style="color:#d1d5db;">0.5528</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">0.5437</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">11</td>
+          <td style="font-weight:600;">Cobalt</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Pure Metals</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Co 100%</td>
+          <td><span style="background:#92400e;color:#f59e0b;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">HCP</span></td>
+          <td style="color:#d1d5db;">0.5180</td>
+          <td style="color:#d1d5db;">0.5523</td>
+          <td style="color:#d1d5db;">0.5536</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">0.5471</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">12</td>
+          <td style="font-weight:600;">Iron</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Pure Metals</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Fe 100%</td>
+          <td><span style="background:#1e40af;color:#3b82f6;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">BCC</span></td>
+          <td style="color:#d1d5db;">0.5207</td>
+          <td style="color:#d1d5db;">0.5642</td>
+          <td style="color:#d1d5db;">0.5964</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">0.5674</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">13</td>
+          <td style="font-weight:600;">Alcocrfeni</td>
+          <td style="color:#9ca3af;font-size:.8rem;">High Entropy Alloys</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Al 20%, Co 20%, Cr 20%</td>
+          <td><span style="background:#3730a3;color:#818cf8;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">BCC+FCC</span></td>
+          <td style="color:#d1d5db;">0.5363</td>
+          <td style="color:#d1d5db;">0.5743</td>
+          <td style="color:#d1d5db;">0.5743</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">0.5705</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">14</td>
+          <td style="font-weight:600;">Inconel 718</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Nickel Alloys</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Ni 52%, Cr 19%, Fe 17%</td>
+          <td><span style="background:#166534;color:#22c55e;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">FCC</span></td>
+          <td style="color:#d1d5db;">0.5659</td>
+          <td style="color:#d1d5db;">0.5994</td>
+          <td style="color:#d1d5db;">0.5994</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">0.5977</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">15</td>
+          <td style="font-weight:600;">Maraging Steel</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Steel Alloys</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Fe 67%, Ni 18%, Co 9%</td>
+          <td><span style="background:#1e40af;color:#3b82f6;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">BCC</span></td>
+          <td style="color:#d1d5db;">0.5981</td>
+          <td style="color:#d1d5db;">0.5981</td>
+          <td style="color:#d1d5db;">0.5981</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">0.5981</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">16</td>
+          <td style="font-weight:600;">Nickel</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Pure Metals</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Ni 100%</td>
+          <td><span style="background:#166534;color:#22c55e;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">FCC</span></td>
+          <td style="color:#d1d5db;">0.5495</td>
+          <td style="color:#d1d5db;">0.6022</td>
+          <td style="color:#d1d5db;">0.6338</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">0.5998</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">17</td>
+          <td style="font-weight:600;">Ss410</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Steel Alloys</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Fe 86%, Cr 12%, C 0%</td>
+          <td><span style="background:#1e40af;color:#3b82f6;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">BCC</span></td>
+          <td style="color:#d1d5db;">0.5515</td>
+          <td style="color:#d1d5db;">0.6071</td>
+          <td style="color:#d1d5db;">0.6103</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">0.6009</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">18</td>
+          <td style="font-weight:600;">Crmnfecioni Cantor</td>
+          <td style="color:#9ca3af;font-size:.8rem;">High Entropy Alloys</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Cr 20%, Mn 20%, Fe 20%</td>
+          <td><span style="background:#166534;color:#22c55e;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">FCC</span></td>
+          <td style="color:#d1d5db;">0.5891</td>
+          <td style="color:#d1d5db;">0.6181</td>
+          <td style="color:#d1d5db;">0.6192</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">0.6153</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">19</td>
+          <td style="font-weight:600;">Ods Steel</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Composites</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Fe 80%, Cr 14%, W 2%</td>
+          <td><span style="background:#1e40af;color:#3b82f6;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">BCC</span></td>
+          <td style="color:#d1d5db;">0.5761</td>
+          <td style="color:#d1d5db;">0.6364</td>
+          <td style="color:#d1d5db;">0.6364</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">0.6318</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">20</td>
+          <td style="font-weight:600;">Ss316</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Steel Alloys</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Fe 66%, Cr 17%, Ni 12%</td>
+          <td><span style="background:#166534;color:#22c55e;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">FCC</span></td>
+          <td style="color:#d1d5db;">0.6182</td>
+          <td style="color:#d1d5db;">0.6361</td>
+          <td style="color:#d1d5db;">0.6361</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">0.6331</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">21</td>
+          <td style="font-weight:600;">Platinum</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Pure Metals</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Pt 100%</td>
+          <td><span style="background:#166534;color:#22c55e;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">FCC</span></td>
+          <td style="color:#d1d5db;">0.6059</td>
+          <td style="color:#d1d5db;">0.6426</td>
+          <td style="color:#d1d5db;">0.6426</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">0.6382</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">22</td>
+          <td style="font-weight:600;">Ss304</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Steel Alloys</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Fe 70%, Cr 19%, Ni 9%</td>
+          <td><span style="background:#166534;color:#22c55e;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">FCC</span></td>
+          <td style="color:#d1d5db;">0.6340</td>
+          <td style="color:#d1d5db;">0.6733</td>
+          <td style="color:#d1d5db;">0.6787</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">0.6694</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">23</td>
+          <td style="font-weight:600;">Monel 400</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Nickel Alloys</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Ni 63%, Cu 31%, Fe 2%</td>
+          <td><span style="background:#166534;color:#22c55e;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">FCC</span></td>
+          <td style="color:#d1d5db;">0.6602</td>
+          <td style="color:#d1d5db;">0.6785</td>
+          <td style="color:#d1d5db;">0.6785</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">0.6767</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">24</td>
+          <td style="font-weight:600;">Cupronickel 70 30</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Copper Alloys</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Cu 70%, Ni 30%</td>
+          <td><span style="background:#166534;color:#22c55e;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">FCC</span></td>
+          <td style="color:#d1d5db;">0.7964</td>
+          <td style="color:#d1d5db;">0.8913</td>
+          <td style="color:#d1d5db;">0.8999</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">0.8851</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">25</td>
+          <td style="font-weight:600;">Copper</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Pure Metals</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Cu 100%</td>
+          <td><span style="background:#166534;color:#22c55e;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">FCC</span></td>
+          <td style="color:#d1d5db;">0.9893</td>
+          <td style="color:#d1d5db;">1.0649</td>
+          <td style="color:#d1d5db;">1.0988</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">1.0663</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">26</td>
+          <td style="font-weight:600;">Titanium</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Pure Metals</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Ti 100%</td>
+          <td><span style="background:#92400e;color:#f59e0b;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">HCP</span></td>
+          <td style="color:#d1d5db;">1.0930</td>
+          <td style="color:#d1d5db;">1.1025</td>
+          <td style="color:#d1d5db;">1.1025</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">1.1015</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">27</td>
+          <td style="font-weight:600;">Ti 6Al 2Sn 4Zr 2Mo</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Titanium Alloys</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Ti 86%, Al 6%, Zr 4%</td>
+          <td><span style="background:#581c87;color:#a855f7;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">mixed</span></td>
+          <td style="color:#d1d5db;">1.1098</td>
+          <td style="color:#d1d5db;">1.1361</td>
+          <td style="color:#d1d5db;">1.1361</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">1.1331</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">28</td>
+          <td style="font-weight:600;">Ti 6Al 4V</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Titanium Alloys</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Ti 90%, Al 6%, V 4%</td>
+          <td><span style="background:#581c87;color:#a855f7;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">mixed</span></td>
+          <td style="color:#d1d5db;">1.1129</td>
+          <td style="color:#d1d5db;">1.1426</td>
+          <td style="color:#d1d5db;">1.1426</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">1.1390</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">29</td>
+          <td style="font-weight:600;">Ti 3Al 2 5V</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Titanium Alloys</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Ti 94%, Al 3%, V 2%</td>
+          <td><span style="background:#581c87;color:#a855f7;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">mixed</span></td>
+          <td style="color:#d1d5db;">1.1239</td>
+          <td style="color:#d1d5db;">1.1587</td>
+          <td style="color:#d1d5db;">1.1587</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">1.1552</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">30</td>
+          <td style="font-weight:600;">Brass C260</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Copper Alloys</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Cu 70%, Zn 30%</td>
+          <td><span style="background:#166534;color:#22c55e;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">FCC</span></td>
+          <td style="color:#d1d5db;">1.1289</td>
+          <td style="color:#d1d5db;">1.1651</td>
+          <td style="color:#d1d5db;">1.1651</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">1.1633</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">31</td>
+          <td style="font-weight:600;">Bronze C932</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Copper Alloys</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Cu 83%, Sn 7%, Pb 7%</td>
+          <td><span style="background:#166534;color:#22c55e;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">FCC</span></td>
+          <td style="color:#d1d5db;">1.1541</td>
+          <td style="color:#d1d5db;">1.1815</td>
+          <td style="color:#d1d5db;">1.1815</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">1.1783</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">32</td>
+          <td style="font-weight:600;">Zinc</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Pure Metals</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Zn 100%</td>
+          <td><span style="background:#92400e;color:#f59e0b;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">HCP</span></td>
+          <td style="color:#d1d5db;">1.3519</td>
+          <td style="color:#d1d5db;">1.3533</td>
+          <td style="color:#d1d5db;">1.3774</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">1.3676</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">33</td>
+          <td style="font-weight:600;">Brass C360</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Copper Alloys</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Cu 62%, Zn 36%, Pb 3%</td>
+          <td><span style="background:#166534;color:#22c55e;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">FCC</span></td>
+          <td style="color:#d1d5db;">1.3090</td>
+          <td style="color:#d1d5db;">1.4105</td>
+          <td style="color:#d1d5db;">1.4411</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">1.4209</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">34</td>
+          <td style="font-weight:600;">Al Sic Mmc</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Composites</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Al 80%, SiC 20%</td>
+          <td><span style="background:#581c87;color:#a855f7;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">mixed</span></td>
+          <td style="color:#d1d5db;">1.3802</td>
+          <td style="color:#d1d5db;">1.4527</td>
+          <td style="color:#d1d5db;">1.4842</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">1.4607</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">35</td>
+          <td style="font-weight:600;">Gold</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Pure Metals</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Au 100%</td>
+          <td><span style="background:#166534;color:#22c55e;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">FCC</span></td>
+          <td style="color:#d1d5db;">1.5146</td>
+          <td style="color:#d1d5db;">1.5435</td>
+          <td style="color:#d1d5db;">1.5435</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">1.5361</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">36</td>
+          <td style="font-weight:600;">Silver</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Pure Metals</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Ag 100%</td>
+          <td><span style="background:#166534;color:#22c55e;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">FCC</span></td>
+          <td style="color:#d1d5db;">1.5479</td>
+          <td style="color:#d1d5db;">1.6537</td>
+          <td style="color:#d1d5db;">1.6537</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">1.6478</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">37</td>
+          <td style="font-weight:600;">Al 2024 T3</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Aluminum Alloys</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Al 94%, Cu 4%, Mg 2%</td>
+          <td><span style="background:#166534;color:#22c55e;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">FCC</span></td>
+          <td style="color:#d1d5db;">1.7735</td>
+          <td style="color:#d1d5db;">1.7735</td>
+          <td style="color:#d1d5db;">1.7735</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">1.7735</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">38</td>
+          <td style="font-weight:600;">Al 7075 T6</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Aluminum Alloys</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Al 90%, Zn 6%, Mg 2%</td>
+          <td><span style="background:#166534;color:#22c55e;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">FCC</span></td>
+          <td style="color:#d1d5db;">1.8002</td>
+          <td style="color:#d1d5db;">1.8079</td>
+          <td style="color:#d1d5db;">1.8079</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">1.8056</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">39</td>
+          <td style="font-weight:600;">Aluminum</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Pure Metals</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Al 100%</td>
+          <td><span style="background:#166534;color:#22c55e;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">FCC</span></td>
+          <td style="color:#d1d5db;">1.8123</td>
+          <td style="color:#d1d5db;">1.8225</td>
+          <td style="color:#d1d5db;">1.9033</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">1.8608</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">40</td>
+          <td style="font-weight:600;">Cast Al A380</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Aluminum Alloys</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Al 85%, Si 8%, Cu 4%</td>
+          <td><span style="background:#166534;color:#22c55e;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">FCC</span></td>
+          <td style="color:#d1d5db;">1.8173</td>
+          <td style="color:#d1d5db;">1.8723</td>
+          <td style="color:#d1d5db;">1.8983</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">1.8826</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">41</td>
+          <td style="font-weight:600;">Al 6061 T6</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Aluminum Alloys</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Al 98%, Mg 1%, Si 1%</td>
+          <td><span style="background:#166534;color:#22c55e;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">FCC</span></td>
+          <td style="color:#d1d5db;">1.8411</td>
+          <td style="color:#d1d5db;">1.9126</td>
+          <td style="color:#d1d5db;">1.9126</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">1.9090</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">42</td>
+          <td style="font-weight:600;">Al 5052 H32</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Aluminum Alloys</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Al 97%, Mg 2%, Cr 0%</td>
+          <td><span style="background:#166534;color:#22c55e;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">FCC</span></td>
+          <td style="color:#d1d5db;">1.8942</td>
+          <td style="color:#d1d5db;">1.9574</td>
+          <td style="color:#d1d5db;">2.0230</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">1.9870</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">43</td>
+          <td style="font-weight:600;">Magnesium</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Pure Metals</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Mg 100%</td>
+          <td><span style="background:#92400e;color:#f59e0b;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">HCP</span></td>
+          <td style="color:#d1d5db;">2.9776</td>
+          <td style="color:#d1d5db;">3.1510</td>
+          <td style="color:#d1d5db;">3.1609</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">3.1205</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">44</td>
+          <td style="font-weight:600;">Az91D</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Magnesium Alloys</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Mg 90%, Al 9%, Zn 1%</td>
+          <td><span style="background:#92400e;color:#f59e0b;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">HCP</span></td>
+          <td style="color:#d1d5db;">3.0254</td>
+          <td style="color:#d1d5db;">3.1391</td>
+          <td style="color:#d1d5db;">3.1391</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">3.1255</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">45</td>
+          <td style="font-weight:600;">Az31B H24</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Magnesium Alloys</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Mg 96%, Al 3%, Zn 1%</td>
+          <td><span style="background:#92400e;color:#f59e0b;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">HCP</span></td>
+          <td style="color:#d1d5db;">3.0270</td>
+          <td style="color:#d1d5db;">3.1563</td>
+          <td style="color:#d1d5db;">3.1563</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">3.1408</span></td>
+        </tr>
+        <tr>
+          <td style="color:#9ca3af;font-size:.8rem;">46</td>
+          <td style="font-weight:600;">Lead</td>
+          <td style="color:#9ca3af;font-size:.8rem;">Pure Metals</td>
+          <td style="font-size:.75rem;color:#d1d5db;">Pb 100%</td>
+          <td><span style="background:#166534;color:#22c55e;padding:2px 8px;border-radius:10px;
+                          font-size:.72rem;font-weight:700;">FCC</span></td>
+          <td style="color:#d1d5db;">8.9763</td>
+          <td style="color:#d1d5db;">9.5682</td>
+          <td style="color:#d1d5db;">9.5682</td>
+          <td><span style="background:#7f1d1d;color:#f87171;padding:3px 10px;border-radius:10px;
+                          font-size:.8rem;font-weight:700;">9.5335</span></td>
+        </tr></tbody>
+  </table>
+  <div class="legend">
+    <span><span class="leg-dot" style="background:#4ade80;"></span>Score &lt; 0.2 — Low</span>
+    <span><span class="leg-dot" style="background:#fbbf24;"></span>0.2 – 0.5 — Moderate</span>
+    <span><span class="leg-dot" style="background:#f87171;"></span>&gt; 0.5 — High</span>
+  </div>
+</body>
+</html>
